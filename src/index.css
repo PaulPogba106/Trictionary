@@ -1,0 +1,103 @@
+ @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+ * {
+    padding: 0;
+    margin: 0;
+    font-family: "Inter", sans-serif;;
+}
+
+.outer-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    
+
+    height: 99vh;
+}
+
+.big-div {
+    border: 1px solid black;
+    border-radius: 20px;
+
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    height: max-content;
+    width: max-content;
+
+    .btn {
+        border-radius: 10px;
+    }
+
+    .btn:hover {
+        transition: 0.3s;
+        color: #433bff;
+    }
+
+    @media screen and (max-width: 900px) {
+        width: min-content;
+    }
+
+    .diction {
+        grid-column-start: 1;
+        grid-column-end: 4;
+    }
+
+    max-width: 700px;
+}
+
+.medium-div {
+    padding: 20px;
+    
+    h2 {
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    
+}
+
+.diction {
+    text-align: center;
+    max-height: 200px;
+    padding: 0px;
+    @media screen and (max-height: 890px){
+        overflow-y: scroll;
+        padding: 20px;
+    }
+    overflow-x: hidden;
+    width: 590px;
+
+}
+
+.small-div {
+    height: 70px;
+    width: 200px;
+    resize: none;
+    padding: 15px;
+    font-size: 20px;
+    border-radius: 10px;
+    margin: 5px
+}
+
+.icons {
+    display: flex;
+    flex-direction: row;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 2px;
+
+    :hover {
+        transition: 0.3s;
+        color: #433bff;
+    }
+
+    #q {
+        color: black;
+    }
+}
+
+
