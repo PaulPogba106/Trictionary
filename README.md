@@ -63,17 +63,6 @@ This repository is currently in a beta version.
 Any improvements towards this may lead to the first release of
 one
 
-### _For future reference_ Docker
-
-As you might've noticed, this is the first repository
-in which i use Docker. The dockerfile is for the react app,
-and the scripts should be as followed:
-
-```
-docker build -t 'name-of-choice' .
-docker run -d -p 4711:80 -i 'same-name-of-choice'
-docker compose up
-```
 
 ## Acknowledgments
 
