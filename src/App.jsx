@@ -16,8 +16,6 @@ export default function App() {
   const [search, setSearch] = useState("")
   const [translation, setTranslation] = useState("")
 
-
-
 // Translation API
 async function DavidDeGea(){
   const t = new Translator({ from: sw? 'sv' : 'en', to: sw? 'en' : 'sv' })
