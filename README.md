@@ -52,13 +52,7 @@ The following are all current limitation to this widget:
   I chose the scroll bar for that reason.
 - Mispeeleid? Don't bother. You'll need perfect spelling and grammar for it to work. No
   "Did you mean (word)?" 'round here
-- Tired of constantly needing to click off Trictionary because the performance is so
-  bad? Well deal with it, I guess. Unless you want to crash your
-  system of choice, I'd suggest closing off the site as soon as
-  you got the answer for your query. (A solution to this
-  would be to make a better-performing site, but that would
-  take actual skill, so here we are.)
-
+  
 ### Contributions
 
 Yes please
