@@ -1,8 +1,16 @@
 import { useState } from "react"
-import { ArrowRightLeft, ClipboardPaste, Eraser, Copy, QuestionMark  } from 'lucide-react'
+import { 
+  ArrowRightLeft, 
+  ClipboardPaste, 
+  Eraser, 
+  Copy, 
+  QuestionMark,
+  Moon,
+  Sun  } from 'lucide-react'
 import { Translator } from 'runonweb/translate'
 
 export default function App() {
+  const [colorChanged, setColorChanged] = useState(false)
   const [sw, setSw] = useState(false)
   const [dictionarysetyet, setDictionarySetYet] = useState(false)
   const [search, setSearch] = useState("")
@@ -38,14 +46,15 @@ async function NGoloKante() {
           <h2>${data.meanings[i].definitions[y].definition}</h2>
           <h3>${y + 1}/${data.meanings[i].definitions.length} definitions available</h3>
         <br>
-          <h2>${data.meanings[i].synonyms == "" ? `` : `Synonyms: ${data.meanings[i].synonyms}`}</h2>
+          <h2>${data.meanings[i].synonyms == "" ? `` : `Synonyms: ${data.meanings[i].synonyms.join(', ')}`}</h2>
         <br>
-          <h2>${data.meanings[i].antonyms == "" ? `` : `Antomyms: ${data.meanings[i].antonyms}`}</h2>
+          <h2>${data.meanings[i].antonyms == "" ? `` : `Antomyms: ${data.meanings[i].antonyms.join(', ')}`}</h2>
           <i>${data.meanings[i].definitions[y].example == undefined ? "" : `${data.meanings[i].definitions[y].example}`}</i>
           <br>
         <br>
         `
       }
+  
     }
 
 
@@ -68,12 +77,31 @@ const LostToVettori = () => { setSearch(""); setTranslation(""); document.getEle
 const LightSwitch = () => {if (!sw) { setSw(true); } else { setSw(false); } }
 
 // Boolean switcher #2
-const LightSaber = () => { if (!dictionarysetyet ) { setDictionarySetYet(true); document.getElementById("q").style.color = "#f1c6c6"} else if (dictionarysetyet && !document.getElementById("a").innerHTML === "") {document.getElementById("a").innerHTML = ""; setDictionarySetYet(false); document.getElementById("q").style.color = "black"} else { setDictionarySetYet(false); document.getElementById("q").style.color = "black"}}
+const LightSaber = () => { if (!dictionarysetyet ) { setDictionarySetYet(true); document.getElementById("q").style.color = "#433bff"} else if (dictionarysetyet && !document.getElementById("a").innerHTML === "") {document.getElementById("a").innerHTML = ""; setDictionarySetYet(false); document.getElementById("q").style.color = "black"} else { setDictionarySetYet(false); document.getElementById("q").style.color = "black"}}
   if (dictionarysetyet && search.length < 2) { setDictionarySetYet(false); document.getElementById("q").style.color = "black"}
 
+const changeColor = () => {
+  if (!colorChanged) { 
+    document.getElementById("outer-div").style.backgroundColor = "#434343"
+    document.getElementById("big-div").style.backgroundColor = "#D6D3D3"
+    setColorChanged(true)
+  }
+  else {
+    document.getElementById("outer-div").style.backgroundColor = "white"
+    document.getElementById("big-div").style.backgroundColor = "white"
+    setColorChanged(false)
+  }
+     
+}
+
   return (
-      <section className="outer-div">
-        <div className="big-div">
+      <section id="outer-div" className="outer-div">
+        <span onClick={changeColor}>
+          {!colorChanged 
+          ? <Moon color="#000000" strokeWidth={2.25} />
+          : <Sun color="#d4c600" strokeWidth={2.25} />}
+          </span>
+        <div id="big-div" className="big-div">
           <div className="medium-div">
             <h2>{sw ? "Svenska" : "English"}</h2>
               <div className="icons">
@@ -95,7 +123,7 @@ const LightSaber = () => { if (!dictionarysetyet ) { setDictionarySetYet(true); 
           {search.length > 1 ? "" :  <ArrowRightLeft onClick={LightSwitch} className="btn"/>}
           {search.length < 2 ? "" :  <QuestionMark id="q" onMouseOver={LightSaber}/>}
 
-
+        
         <div className="medium-div">
             <h2>{sw ? "English" : "Swedish"}</h2>
               <div className="icons">

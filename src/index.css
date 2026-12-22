@@ -8,23 +8,25 @@
 
 .outer-div {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    
-
-    height: 99vh;
+    background-color: white;
+    height: 100vh;
+    gap: 10px;
 }
 
 .big-div {
     border: 1px solid black;
     border-radius: 20px;
+    background-color: white;
 
     display: grid;
     grid-template-columns: auto auto auto auto;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+
 
     height: max-content;
     width: max-content;
