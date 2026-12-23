@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { 
   ArrowRightLeft, 
   ClipboardPaste, 
@@ -9,12 +9,34 @@ import {
   Sun  } from 'lucide-react'
 import { Translator } from 'runonweb/translate'
 
+
+
 export default function App() {
-  const [colorChanged, setColorChanged] = useState(false)
+  const [colorChanged, setColorChanged] = useState(JSON.parse(window.localStorage.getItem("Key"))) //immediately asks for the value
   const [sw, setSw] = useState(false)
   const [dictionarysetyet, setDictionarySetYet] = useState(false)
   const [search, setSearch] = useState("")
   const [translation, setTranslation] = useState("")
+
+  // Asks for the color of the bg based of the stored boolean value
+  // of colorChanged in the background
+  useEffect(() => {
+    if (colorChanged) {
+      document.getElementById("outer-div").style.backgroundColor =  "#434343" 
+      document.getElementById("big-div").style.backgroundColor =  "#D6D3D3" 
+    }
+     else {
+      document.getElementById("outer-div").style.backgroundColor =  "white" 
+      document.getElementById("big-div").style.backgroundColor =  "white" 
+     }
+  })
+
+  // Stores the boolean value (true or false)
+  // whenever the button is clicked
+  useEffect(() => {
+    window.localStorage.setItem("Key", JSON.stringify(colorChanged))
+  }, [colorChanged])
+
 
 // Translation API
 async function DavidDeGea(){
@@ -78,24 +100,22 @@ const LightSwitch = () => {if (!sw) { setSw(true); } else { setSw(false); } }
 const LightSaber = () => { if (!dictionarysetyet ) { setDictionarySetYet(true); document.getElementById("q").style.color = "#433bff"} else if (dictionarysetyet && !document.getElementById("a").innerHTML === "") {document.getElementById("a").innerHTML = ""; setDictionarySetYet(false); document.getElementById("q").style.color = "black"} else { setDictionarySetYet(false); document.getElementById("q").style.color = "black"}}
   if (dictionarysetyet && search.length < 2) { setDictionarySetYet(false); document.getElementById("q").style.color = "black"}
 
+
 const changeColor = () => {
-  if (!colorChanged) { 
-    document.getElementById("outer-div").style.backgroundColor = "#434343"
-    document.getElementById("big-div").style.backgroundColor = "#D6D3D3"
+  if (!colorChanged) {
     setColorChanged(true)
   }
   else {
-    document.getElementById("outer-div").style.backgroundColor = "white"
-    document.getElementById("big-div").style.backgroundColor = "white"
     setColorChanged(false)
   }
+
      
 }
 
   return (
       <section id="outer-div" className="outer-div">
         <span onClick={changeColor}>
-          {!colorChanged 
+          {!colorChanged
           ? <Moon color="#000000" strokeWidth={2.25} />
           : <Sun color="#d4c600" strokeWidth={2.25} />}
           </span>

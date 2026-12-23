@@ -6,6 +6,7 @@
     font-family: "Inter", sans-serif;;
 }
 
+
 .outer-div {
     display: flex;
     flex-direction: column;
@@ -14,41 +15,33 @@
     height: 100vh;
     gap: 10px;
 }
-
 .big-div {
     border: 1px solid black;
     border-radius: 20px;
-
     display: grid;
     grid-template-columns: auto auto auto auto;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-
-
     height: max-content;
     width: max-content;
-
     .btn {
         border-radius: 10px;
     }
-
     .btn:hover {
         transition: 0.3s;
         color: #433bff;
     }
-
     @media screen and (max-width: 900px) {
         width: min-content;
     }
-
     .diction {
         grid-column-start: 1;
         grid-column-end: 4;
     }
-
     max-width: 700px;
 }
+
 
 .medium-div {
     padding: 20px;
