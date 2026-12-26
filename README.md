@@ -53,6 +53,7 @@ The following are all current limitation to this widget:
 - Mispeeleid? Don't bother. You'll need perfect spelling and grammar for it to work. No
   "Did you mean (word)?" 'round here
 - Unless you have some time to spare, I wouldn't recommmend to translate from swedish to english
+- Takes up a lot of storage
 
 ### Contributions
 
