@@ -2,6 +2,10 @@
 
 Trictionary, a translator & dictionary widget, is a widget made with the purpose of translating in the english and swedish language, with the option to look up its definition.
 
+## Update (29th December 2026)
+Before today, I used Trictionary served from a Docker Container which started on-boot. Today however, Trictionary's now available as a public website, hosted by Vercel.
+The website is available [here](https://trictionary-6twtxl6gz.vercel.app/)
+
 ## Functionalities
 
 - Translate words/sentences from english to swedish
