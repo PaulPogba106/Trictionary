@@ -75,6 +75,7 @@ one
 - A thousand thanks to [this lovely user](https://stackoverflow.com/a/69014489/32706278)
 - The API that's being used for the translation is [this one](https://huggingface.co/midudev/firefox-translations)
 - The API that's used for the dictionary is [this one](https://dictionaryapi.dev/)
-- Powered by [Docker](https://www.docker.com/)
+- Powered by [Vite](https://vite.dev/)
+- Hosted on [Vercel](https://vercel.com)
 - The template for this [README format](https://gist.github.com/DomPizzie/7a5ff55ffa9081f2de27c315f5018afc#project-title)
 - The author of this [README format](https://gist.github.com/DomPizzie)
